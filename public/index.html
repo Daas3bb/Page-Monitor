@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUZATA Page Monitor</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🖥</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>MUZATA Page Monitor</h1>
+    <div class="header-right">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">加载中...</span>
+      <span class="separator">|</span>
+      <span id="currentProgress" style="display:none"></span>
+      <span id="lastCheckTime">-</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 概览面板 -->
+    <section class="overview" id="overview">
+      <div class="card stat-card total">
+        <div class="stat-number" id="totalChecks">-</div>
+        <div class="stat-label">今日检查总数</div>
+      </div>
+      <div class="card stat-card pass">
+        <div class="stat-number" id="passCount">-</div>
+        <div class="stat-label">通过</div>
+      </div>
+      <div class="card stat-card fail">
+        <div class="stat-number" id="failCount">-</div>
+        <div class="stat-label">失败</div>
+      </div>
+      <div class="card stat-card warning">
+        <div class="stat-number" id="warnCount">-</div>
+        <div class="stat-label">警告</div>
+      </div>
+      <div class="card actions-card">
+        <select class="page-select" id="pageSelect" onchange="onPageSelectChange()">
+          <option value="">选择页面...</option>
+        </select>
+        <select class="page-select" id="checkTypeSelect">
+          <option value="">检查项...</option>
+          <option value="pageLoad">页面加载</option>
+          <option value="contentDisplay">内容显示</option>
+          <option value="cta">CTA 检查</option>
+          <option value="formDisplay">表单显示</option>
+          <option value="formSubmit">表单提交</option>
+        </select>
+        <select class="page-select" id="deviceSelect">
+          <option value="pc">PC端</option>
+          <option value="mobile">移动端</option>
+        </select>
+        <button class="btn btn-test" id="btnRunTest" onclick="runSingleCheckTest()">单项检查</button>
+        <button class="btn btn-primary" id="btnRunCheck" onclick="triggerCheck('daily')">全部检查</button>
+        <button class="btn btn-secondary" id="btnRunFull" onclick="triggerCheck('full')">含表单全量</button>
+      </div>
+    </section>
+
+    <!-- 趋势图 -->
+    <section class="chart-section">
+      <canvas id="trendChart"></canvas>
+    </section>
+
+    <!-- 页面检查详情 -->
+    <section class="results-section">
+      <h2>页面检查详情</h2>
+      <div class="results-tree" id="resultsTree">
+        <div class="empty-state">暂无数据，点击"测试单页"或"全部检查"开始</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 错误详情查看 -->
+  <div class="modal" id="detailModal">
+    <div class="modal-content detail-modal-content">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">检查详情</h3>
+        <button class="modal-close" onclick="closeDetailModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 截图查看 -->
+  <div class="modal" id="imageModal">
+    <div class="modal-content image-modal-content">
+      <div class="modal-header">
+        <h3 id="imageModalTitle">截图</h3>
+        <button class="modal-close" onclick="closeImageModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="imageModalBody"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

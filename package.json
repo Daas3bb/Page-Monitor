@@ -1,0 +1,16 @@
+{
+  "name": "muzata-page-monitor",
+  "version": "1.0.0",
+  "description": "Automated monitoring for Shopify/WordPress brand website key pages",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node -e \"require('./scheduler').runDailyChecks()\""
+  },
+  "dependencies": {
+    "sql.js": "^1.10.0",
+    "express": "^4.21.0",
+    "node-cron": "^3.0.3",
+    "playwright": "^1.48.0"
+  }
+}
