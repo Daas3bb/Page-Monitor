@@ -102,9 +102,9 @@ npm run check
 
 #### 界面预览
 
-![Dashboard 概览](data/screenshots/MUZATA_Railing_Home_pc_1780045085559.png)
+![Dashboard 概览](docs/screenshot-dashboard.png)
 
-![页面检查详情列表](data/screenshots/MUZATA_Railing_Home_content_pc_1780045099693.png)
+![页面检查详情列表](docs/screenshot-detail.png)
 
 ### 定时任务
 
