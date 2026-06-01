@@ -100,6 +100,12 @@ npm run check
 - **点击卡片**：查看检查详情、错误信息和截图
 - **筛选器**：按页面名称或状态过滤
 
+#### 界面预览
+
+![Dashboard 概览](data/screenshots/MUZATA_Railing_Home_pc_1780045085559.png)
+
+![页面检查详情列表](data/screenshots/MUZATA_Railing_Home_content_pc_1780045099693.png)
+
 ### 定时任务
 
 | 时间 | 任务 |
